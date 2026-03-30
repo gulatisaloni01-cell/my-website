@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taj Mahal – A Monument of Eternal Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #c9a84c;
+      --gold-lt:   #e8ca7a;
+      --gold-glow: rgba(201,168,76,0.35);
+      --teal-dark: #0b2a2e;
+      --teal:      #1a4a50;
+      --cream:     #faf4e8;
+      --text:      #2a1a08;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.75) saturate(1.15);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.00); }
+      to   { transform: scale(1.08); }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,25,30,0.10) 0%,
+        rgba(8,25,30,0.08) 35%,
+        rgba(8,20,25,0.70) 75%,
+        rgba(8,20,25,0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px 68px;
+      animation: fadeUp 1.3s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-glow);
+      padding: 5px 20px;
+      border-radius: 40px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 9vw, 7.2rem);
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: #fff;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.55);
+      line-height: 1.05;
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      font-size: 0.48em;
+      color: var(--gold-lt);
+      letter-spacing: 10px;
+      margin-top: 8px;
+    }
+
+    .hero-ornament {
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 12px;
+      margin-top: 20px;
+      display: block;
+    }
+
+    .hero-scroll {
+      margin-top: 34px;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-scroll::before,
+    .hero-scroll::after {
+      content: '';
+      width: 44px;
+      height: 1px;
+      background: rgba(255,255,255,0.28);
+    }
+
+    /* ═══ INFO STRIP ═══ */
+    .info-strip {
+      background: var(--teal-dark);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .info-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 36px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      flex: 1 1 180px;
+      max-width: 270px;
+    }
+
+    .info-strip-item:last-child { border-right: none; }
+
+    .si-icon { font-size: 1.7rem; flex-shrink: 0; }
+    .si-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 3px; }
+    .si-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: #fff; }
+
+    /* ═══ MAIN ═══ */
+    main { max-width: 860px; margin: 0 auto; padding: 72px 28px 84px; }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 2.7rem);
+      font-weight: 400;
+      color: var(--teal-dark);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    p { font-size: 1.02rem; color: #3a2510; margin-bottom: 20px; }
+
+    .ruled {
+      border: none;
+      border-top: 1px solid #ddd0bc;
+      margin: 60px 0;
+      position: relative;
+    }
+
+    .ruled::before {
+      content: '◆';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--cream);
+      padding: 0 14px;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* ═══ GALLERY ═══ */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 38px 0 10px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04) translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+    }
+
+    .gallery-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8a6a40;
+      font-style: italic;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    /* ═══ QUOTE ═══ */
+    .quote-block {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, #1a4a50 100%);
+      border-radius: 10px;
+      padding: 48px 52px;
+      text-align: center;
+      margin: 0 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-block::before {
+      content: '\201C';
+      position: absolute;
+      top: -30px;
+      left: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15rem;
+      color: rgba(201,168,76,0.10);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      font-style: italic;
+      font-weight: 300;
+      color: #e8dfc8;
+      margin: 0 0 18px;
+      position: relative;
+    }
+
+    .quote-block cite {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ═══ FACTS ═══ */
+    .facts-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0 0;
+    }
+
+    .facts-list li {
+      background: #fff;
+      border: 1px solid #e8ddc8;
+      border-radius: 8px;
+      padding: 16px 18px 16px 54px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--text);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
+    }
+
+    .facts-list li:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 22px rgba(201,168,76,0.15);
+      transform: translateY(-3px);
+    }
+
+    .facts-list li::before {
+      content: attr(data-num);
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--teal-dark);
+      color: #a09070;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .f-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--gold-lt);
+      margin-bottom: 8px;
+      font-weight: 300;
+      letter-spacing: 4px;
+    }
+
+    .f-line { width: 60px; height: 1px; background: var(--gold); margin: 10px auto 14px; }
+
+    @media (max-width: 620px) {
+      .facts-list { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+      .info-strip-item { max-width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .quote-block { padding: 36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img
+      class="hero-img"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg"
+      alt="Taj Mahal, Agra, India – full view with reflecting pool"
+    />
+    <div class="hero-content">
+      <span class="hero-eyebrow">UNESCO World Heritage Site · Agra, India</span>
+      <h1>Taj Mahal<em>A Monument of Eternal Love</em></h1>
+      <span class="hero-ornament">◆ ◇ ◆</span>
+      <div class="hero-scroll">Scroll to explore</div>
+    </div>
+  </header>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-strip-item">
+      <div class="si-icon">📍</div>
+      <div>
+        <div class="si-label">Location</div>
+        <div class="si-val">Agra, Uttar Pradesh, India</div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="si-icon">🏗️</div>
+      <div>
+        <div class="si-label">Construction Period</div>
+        <div class="si-val">1632 – 1653 AD</div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="si-icon">👑</div>
+      <div>
+        <div class="si-label">Commissioned By</div>
+        <div class="si-val">Emperor Shah Jahan</div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="si-icon">🕌</div>
+      <div>
+        <div class="si-label">Architectural Style</div>
+        <div class="si-val">Mughal (Indo-Persian)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="section-label">About the Monument</div>
+    <h2>What is the Taj Mahal?</h2>
+
+    <p>
+      The Taj Mahal is a breathtaking white marble mausoleum nestled on the southern bank of the Yamuna River
+      in Agra, India. Universally acclaimed as one of the finest achievements of Mughal architecture, it weaves
+      together Persian, Islamic, and Hindustani design traditions into a seamless masterpiece — and is rightly
+      counted among the <strong>Seven Wonders of the Modern World</strong>.
+    </p>
+
+    <p>
+      Emperor Shah Jahan commissioned the Taj Mahal in 1632 AD as an eternal resting place for his beloved wife
+      Mumtaz Mahal, who passed away during childbirth. Construction lasted approximately 21 years and called upon
+      the extraordinary skills of over <strong>20,000 artisans</strong> from India, Persia, and Central Asia.
+      The principal architect is believed to have been Ustad Ahmad Lahauri, an Iranian master builder.
+    </p>
+
+    <p>
+      The complex is set within a vast <em>Charbagh</em> (four-quartered Mughal garden) and features a mosque,
+      a guest house, and a grand gateway — all arranged in perfect bilateral symmetry. The iconic central dome
+      soars <strong>73 metres (240 feet)</strong> into the sky and is flanked by four graceful minarets. Inside,
+      the tomb is adorned with intricate <em>Pietra Dura</em> inlay work — semi-precious stones such as lapis
+      lazuli, jade, turquoise, and amethyst set into white marble in stunning floral patterns.
+    </p>
+
+    <p>
+      In 1983, the Taj Mahal was inscribed as a <strong>UNESCO World Heritage Site</strong>. Today it welcomes
+      7–8 million visitors annually, making it one of the most visited — and most photographed — monuments on
+      Earth, a timeless tribute to an emperor's undying love for his queen.
+    </p>
+
+
+
+    <hr class="ruled"/>
+
+    <div class="section-label">Why It Matters</div>
+    <h2>Historical Importance</h2>
+
+    <p>
+      The Taj Mahal is far more than a royal tomb — it is the living heart of India's cultural and artistic
+      identity. Architecturally, it represents the absolute zenith of Mughal creativity: the point at which
+      Persian refinement, Central Asian grandeur, and Indian craftsmanship fused into one sublime whole.
+      Its influence has reverberated through South Asian architecture for more than three centuries.
+    </p>
+
+    <p>
+      Historically, the monument stands as a testament to the vast wealth, administrative genius, and deep
+      artistic vision of the Mughal Empire under Shah Jahan. The intricate <em>Pietra Dura</em> stone inlay
+      and precise Quranic calligraphy adorning its walls are irreplaceable records of craft traditions that
+      scholars of Islamic art and architectural history continue to study and marvel at to this day.
+    </p>
+
+    <hr class="ruled"/>
+
+    <div class="quote-block">
+      <p>"Not a piece of architecture, as other buildings are, but the proud passions of an emperor's love wrought in living stones."</p>
+      <cite>— Sir Edwin Arnold, Poet &amp; Journalist</cite>
+    </div>
+
+    <div class="section-label">Did You Know?</div>
+    <h2>Interesting Facts</h2>
+
+    <ul class="facts-list">
+      <li data-num="01">The Taj Mahal took <strong>21 years</strong> to build (1632–1653), involving over 20,000 workers and master artisans.</li>
+      <li data-num="02">Around <strong>1,000 elephants</strong> were used to transport heavy construction materials to the site.</li>
+      <li data-num="03">The four minarets lean <strong>slightly outward</strong> — an earthquake-safety design so they fall away from the main tomb.</li>
+      <li data-num="04">The Taj Mahal <strong>changes colour</strong> throughout the day — pinkish at dawn, dazzling white at noon, golden at full moon.</li>
+      <li data-num="05">The Quranic calligraphy uses an <strong>optical illusion</strong>: letters higher up are made larger so they appear equal in size from below.</li>
+      <li data-num="06">During WWII and the 1965 &amp; 1971 wars, <strong>bamboo scaffolding</strong> was erected to camouflage the dome from enemy aircraft.</li>
+      <li data-num="07">More than <strong>28 types</strong> of semi-precious and precious stones were used in the <em>Pietra Dura</em> inlay inside the tomb.</li>
+      <li data-num="08">The Taj Mahal was designated a <strong>UNESCO World Heritage Site</strong> in 1983 as an outstanding universal treasure.</li>
+    </ul>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-title">Taj Mahal</div>
+    <div class="f-line"></div>
+    <p>Agra, Uttar Pradesh, India &nbsp;·&nbsp; 1632 – 1653 AD</p>
+    <p style="margin-top:12px; font-size:0.78rem; color:#6a5535;">
+      Assignment: Indian Knowledge System (25HSM201) &nbsp;·&nbsp; Sanjivani University &nbsp;·&nbsp; Faculty: Dr. Tanay Ghosh
+    </p>
+  </footer>
+
+</body>
+</html>
